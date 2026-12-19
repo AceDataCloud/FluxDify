@@ -20,9 +20,9 @@ parameters:
     en_US: Size
     zh_Hans: 尺寸
   human_description:
-    en_US: Optional output size (e.g., 1024x1024).
-    zh_Hans: 生成图像的尺寸规格。
-  llm_description: Optional output size (e.g., 1024x1024).
+    en_US: Use an aspect ratio such as 1:1 or 16:9 for Kontext and FLUX.2 Flex, Pro and Max. flux-dev and flux-pro also accept pixel sizes such as 1024x1024.
+    zh_Hans: Kontext 和 FLUX.2 Flex、Pro、Max 使用 1:1 或 16:9 等宽高比。flux-dev 和 flux-pro 也接受 1024x1024 等像素尺寸。
+  llm_description: Use an aspect ratio such as 1:1 or 16:9 for Kontext and FLUX.2 Flex, Pro and Max. flux-dev and flux-pro also accept pixel sizes such as 1024x1024.
   default: 1024x1024
 - name: count
   type: number

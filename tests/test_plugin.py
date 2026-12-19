@@ -248,6 +248,75 @@ def test_actual_tool_returns_compatible_variables_and_terminal_media(monkeypatch
     assert len([m for m in messages if m.type.value in ["image", "link"]]) == int(complete)
 
 
+@pytest.mark.parametrize(
+    ("model", "size"),
+    [
+        ("flux-dev", "1024x1024"),
+        ("flux-pro", "1024x1792"),
+        ("flux-kontext-pro", "3:2"),
+        ("flux-kontext-max", "1:1"),
+        ("flux-2-flex", "9:16"),
+        ("flux-2-pro", "16:9"),
+        ("flux-2-max", "4:3"),
+    ],
+)
+def test_edit_models_forward_the_reference_and_size(model, size):
+    image_url = "https://example.org/reference.png"
+    _, path, body, *_ = Client("token").prepare(
+        "flux_edit_image",
+        {"model": model, "prompt": "Change the color", "image_url": image_url, "size": size},
+    )
+    assert path == "/flux/images"
+    assert (body["action"], body["model"], body["image_url"], body["size"]) == (
+        "edit",
+        model,
+        image_url,
+        size,
+    )
+
+
+@pytest.mark.parametrize("tool", ["flux_generate_image", "flux_edit_image"])
+def test_flux2_pro_rejects_pixel_sizes(tool):
+    with pytest.raises(ValueError, match="aspect ratio"):
+        Client("token").prepare(
+            tool,
+            {
+                "prompt": "Test",
+                "model": "flux-2-pro",
+                "image_url": "https://example.org/reference.png",
+                "size": "1024x1024",
+            },
+        )
+
+
+def test_klein_is_available_only_in_the_generation_picker_and_contract():
+    for tool, filename in (
+        ("flux_generate_image", "flux_generate"),
+        ("flux_edit_image", "flux_edit"),
+    ):
+        fields = yaml.safe_load(Path(f"tools/{filename}.yaml").read_text())["parameters"]
+        options = [
+            opt["value"]
+            for opt in next(field for field in fields if field["name"] == "model")["options"]
+        ]
+        endpoint = ENDPOINTS[tool]
+        assert (
+            options
+            == endpoint["schema"]["properties"]["model"]["enum"]
+            == endpoint["properties"]["model"]["enum"]
+        )
+        assert ("flux-2-klein" in options) == (tool == "flux_generate_image")
+    with pytest.raises(ValueError):
+        Client("token").prepare(
+            "flux_edit_image",
+            {
+                "prompt": "Test",
+                "model": "flux-2-klein",
+                "image_url": "https://example.org/reference.png",
+            },
+        )
+
+
 CASES = json.loads(Path("tests/contract-examples.json").read_text())
 
 
