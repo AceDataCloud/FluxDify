@@ -67,13 +67,13 @@ Select **Flux Generate Image** and set these fields. Leave unmentioned optional 
 A teal ceramic cube on a cream background, studio product photograph, no text.
 ```
 
-For this `flux-dev` image example, **Size** is `1024x1024`. The separate Kontext editing tool uses aspect-ratio sizes such as `1:1` and requires a reference image. Do not copy pixel-size settings into Kontext.
+This example uses `flux-dev` at `1024x1024`. To edit an existing image, choose **Flux Edit Image**, enter its public **Image URL** and describe the change. The edit tool supports `flux-dev`, `flux-pro`, Kontext Pro and Max, and FLUX.2 Flex, Pro and Max. For Kontext and the three FLUX.2 edit models, set **Size** to an aspect ratio such as `1:1` or `16:9`. [Image generation and editing guide](https://docs.acedata.cloud/en/guides/flux/flux_images)
 
 ![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/FluxDify/202b6e07e08a43c07292b74299c9a11e645c9c0b/_assets/tutorial/03-configure.png)
 
 ## 5. Wait for the same task and map the result
 
-Select **Flux Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Flux → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
+Select **Flux Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Flux → task_id**. Bind the generation node’s output variable and set **Wait up to seconds** to `240`.
 
 ![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/FluxDify/202b6e07e08a43c07292b74299c9a11e645c9c0b/_assets/tutorial/04-task-id.png)
 

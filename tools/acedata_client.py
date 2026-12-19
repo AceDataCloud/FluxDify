@@ -531,13 +531,15 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 def finalize_payload(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
-    if endpoint["path"].endswith("/images"):
-        if endpoint["operation"] == "edit":
-            if not body.get("image_url"):
-                raise ValueError("Editing requires a reference image.")
-            if body.get("model") not in ["flux-kontext-pro", "flux-kontext-max"]:
-                raise ValueError("Image editing requires a Kontext model.")
-        if str(body.get("model", "")).startswith("flux-kontext") and body.get("size") not in [
+    if endpoint["path"] != "/flux/images":
+        return body
+
+    if endpoint["operation"] == "edit" and not body.get("image_url"):
+        raise ValueError("Editing requires a reference image.")
+
+    model = body.get("model")
+    if model in ("flux-kontext-pro", "flux-kontext-max", "flux-2-flex", "flux-2-pro", "flux-2-max"):
+        if body.get("size") not in (
             "21:9",
             "16:9",
             "4:3",
@@ -547,6 +549,6 @@ def finalize_payload(
             "3:4",
             "9:16",
             "9:21",
-        ]:
-            raise ValueError("Kontext size must be an aspect ratio such as 1:1.")
+        ):
+            raise ValueError(f"{model} requires a supported aspect ratio for size, such as 1:1.")
     return body

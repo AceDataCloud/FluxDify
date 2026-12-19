@@ -67,13 +67,13 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 A teal ceramic cube on a cream background, studio product photograph, no text.
 ```
 
-本例 `flux-dev` 的尺寸为 `1024x1024`。Kontext 编辑工具使用 `1:1` 等比例尺寸，并且需要参考图；不要把像素尺寸照搬到 Kontext。
+本例使用 `flux-dev`，尺寸为 `1024x1024`。编辑已有图片时，选择 **Flux 编辑图片**，填写公开的**图片链接**并描述要修改的内容。编辑工具支持 `flux-dev`、`flux-pro`、Kontext Pro 和 Max，以及 FLUX.2 Flex、Pro 和 Max。使用 Kontext 或这三款 FLUX.2 编辑模型时，将**尺寸**设为 `1:1`、`16:9` 等宽高比。[图像生成与编辑指南](https://docs.acedata.cloud/zh-Hans/guides/flux/flux_images)
 
 ![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/FluxDify/202b6e07e08a43c07292b74299c9a11e645c9c0b/_assets/tutorial/03-configure.png)
 
 ## 5. 绑定同一个任务并等待结果
 
-选中 **Flux Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Flux → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
+选中 **Flux Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Flux → task_id**。绑定生成节点的任务 ID 输出变量，并将**最长等待秒数**设为 `240`。
 
 ![选择生成节点的task_id变量](https://raw.githubusercontent.com/AceDataCloud/FluxDify/202b6e07e08a43c07292b74299c9a11e645c9c0b/_assets/tutorial/04-task-id.png)
 

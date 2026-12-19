@@ -20,9 +20,9 @@ parameters:
     en_US: Size
     zh_Hans: 尺寸
   human_description:
-    en_US: Optional output size (e.g., 1024x1024).
-    zh_Hans: 生成图像的尺寸规格。
-  llm_description: Optional output size (e.g., 1024x1024).
+    en_US: Use an aspect ratio such as 1:1 or 16:9 for Kontext and FLUX.2 Flex, Pro and Max. flux-dev and flux-pro also accept pixel sizes such as 1024x1024.
+    zh_Hans: Kontext 和 FLUX.2 Flex、Pro、Max 使用 1:1 或 16:9 等宽高比。flux-dev 和 flux-pro 也接受 1024x1024 等像素尺寸。
+  llm_description: Use an aspect ratio such as 1:1 or 16:9 for Kontext and FLUX.2 Flex, Pro and Max. flux-dev and flux-pro also accept pixel sizes such as 1024x1024.
   default: '1:1'
 - name: count
   type: number
@@ -32,9 +32,9 @@ parameters:
     en_US: Count
     zh_Hans: 图片数量
   human_description:
-    en_US: Set count.
-    zh_Hans: 生成图像的数量。
-  llm_description: Set count.
+    en_US: Leave at 1 for edits. Image count applies to generation.
+    zh_Hans: 编辑时保留默认值 1。图片数量用于生成操作。
+  llm_description: Leave count at 1 for an image edit.
   default: 1
 - name: model
   type: select
@@ -79,10 +79,6 @@ parameters:
     label:
       en_US: flux-2-max
       zh_Hans: flux-2-max
-  - value: flux-2-klein
-    label:
-      en_US: flux-2-klein
-      zh_Hans: flux-2-klein
 - name: prompt
   type: string
   required: true

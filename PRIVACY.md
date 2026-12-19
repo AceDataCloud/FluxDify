@@ -1,4 +1,4 @@
-# Privacy policy — Flux by Ace Data Cloud
+# Privacy policy — Flux
 
 Effective date: 2026-10-07. Maintainer/contact: Ace Data Cloud, dev@acedata.cloud.
 
